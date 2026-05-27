@@ -1,0 +1,43 @@
+[project]
+name = "caregiver-health-form-follow-up"
+version = "0.1.0"
+description = "Production-style AI voice calling backend for caregiver health form follow-up"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "sqlalchemy>=2.0.30",
+  "alembic>=1.13.1",
+  "pydantic-settings>=2.3.4",
+  "pymysql>=1.1.1",
+  "httpx>=0.27.0",
+  "python-json-logger>=2.0.7",
+  "python-multipart>=0.0.9",
+  "tenacity>=8.4.2",
+  "openai>=1.30.0",
+  "greenlet>=3.0.3",
+  "apscheduler>=3.10.4",
+  "aiosqlite>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.7",
+  "ruff>=0.4.8",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
